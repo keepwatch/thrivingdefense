@@ -5,7 +5,7 @@ tags:
 title: Agentic IR - go fast or slow down
 description: Buy incident response time with targeted containment and rate limits as AI-assisted attacks speed up
 aliases:
-created: 2026-08-21
+created: 2026-12-08
 draft: false
 promoted: false
 ---
