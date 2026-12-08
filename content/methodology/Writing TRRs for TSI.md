@@ -113,14 +113,15 @@ The ultimate benefit of TRRs is that instead of this research happening in paral
 
 [^5]: This is where detection and TRR research can be cumulative: these options work on other services, so they might work here too.
 
-[^6]:  UI single-record/form/list deletion 
-	REST Table API deletion
-	Server-side record deletion
-	Bulk matching-row deletion / Delete all records
-	One-time or scheduled delete job
-	Retention change / Auto Flush cleanup
-	Rotation overwrite, base cleanup, or removal of rotation group
-	Cascade from a referenced record
-	Supported custom-table Delete action
-	Raw database DELETE / TRUNCATE / DROP
-	SOAP record-deletion interface
+[^6]:
+    - UI single-record/form/list deletion
+    - REST Table API deletion
+    - Server-side record deletion
+    - Bulk matching-row deletion / Delete all records
+    - One-time or scheduled delete job
+    - Retention change / Auto Flush cleanup
+    - Rotation overwrite, base cleanup, or removal of rotation group
+    - Cascade from a referenced record
+    - Supported custom-table Delete action
+    - Raw database DELETE / TRUNCATE / DROP
+    - SOAP record-deletion interface
