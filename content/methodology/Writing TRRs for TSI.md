@@ -89,7 +89,7 @@ Technically, a TRR could be written for any of the techniques listed above, but 
 - Privilege escalation techniques—this might be detectable by comparing data from two points in time.
 - Persistence - baselining appropriate usage locations for service accounts (ideally, lock these down with policies!)
 
-Once we pick a specific technique, we will repeat the process described above. For example, for the proposed [T1685 — Disable or Modify Tools](https://attack.mitre.org/techniques/T1685/) subtechnique for the DPM platform, _Clear ServiceNow login history_, we would want to identify the procedures that could be used to execute that technique. This would start by understanding the documentation and features available for it—including ==UI history deletion== and ==API history deletion==—and would also require creative "red teaming" to consider other ways to delete the history. What about ==directly deleting or dropping history records from the underlying table==[^5]? Separately, a test of ==disabling the audit service and immediately re-enabling it== would investigate a potential [T1685.002 — Disable or Modify Cloud Log](https://attack.mitre.org/techniques/T1685/002/) approach, which the red teamers didn't document but might still be possible.
+Once we pick a specific technique, we will repeat the process described above. For example, for the proposed [T1685 — Disable or Modify Tools](https://attack.mitre.org/techniques/T1685/) subtechnique for the DPM platform, _Clear ServiceNow login history_, we would want to identify the procedures that could be used to execute that technique. This would start by understanding the documentation and features available for it—including ==UI history deletion== and ==API history deletion==—and would also require creative "red teaming" to consider other ways to delete the history. What about ==directly deleting or dropping history records from the underlying table==[^5]? Separately, a test of ==disabling the audit service and immediately re-enabling it== would investigate a potential [T1685.002 — Disable or Modify Cloud Log](https://attack.mitre.org/techniques/T1685/002/) approach, which the red teamers didn't document but might still be possible. Preliminary TRR research here suggested up to 11 routes for deleting this data (though they have to be validated and de-duplicated).[^6]
 
 While identifying procedures, we would also build our Detection Data Model: part process flow and part telemetry/control inventory. By drawing out the flow of the specific procedures, we might discover that UI and API history deletion actually use the same endpoint and telemetry and can be consolidated into a single procedure. We'll also want to build a simulation environment if possible to validate our research; ServiceNow [appears to offer a developer instance](https://www.reco.ai/hub/servicenow-developer-instance-setup-management) that would be perfect for this task. We would test each procedure, ensure it generates the expected telemetry, and correct any errors in our TRR/DDM. Along the way, we'll also log architectural information about ServiceNow that is key context for red teamers, incident responders, and detection engineers who may work with these systems later. For example, sample log lines could be a useful contribution.
 
@@ -112,3 +112,15 @@ The ultimate benefit of TRRs is that instead of this research happening in paral
 [^4]: I'm being a bit wistful here; technically DPM is not an ATT&CK platform today. However, I propose including it (and many other TSI categories) in [[MITRE ATT&CK® is not flat]].
 
 [^5]: This is where detection and TRR research can be cumulative: these options work on other services, so they might work here too.
+
+[^6]:  UI single-record/form/list deletion 
+	REST Table API deletion
+	Server-side record deletion
+	Bulk matching-row deletion / Delete all records
+	One-time or scheduled delete job
+	Retention change / Auto Flush cleanup
+	Rotation overwrite, base cleanup, or removal of rotation group
+	Cascade from a referenced record
+	Supported custom-table Delete action
+	Raw database DELETE / TRUNCATE / DROP
+	SOAP record-deletion interface
