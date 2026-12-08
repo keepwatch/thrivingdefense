@@ -6,7 +6,7 @@ title: Agentic IR - go fast or slow down
 description: Buy incident response time with targeted containment and rate limits as AI-assisted attacks speed up
 aliases:
 created: 2026-08-21
-draft: true
+draft: false
 promoted: false
 ---
 AI models with strong cybersecurity capabilities and agentic offensive frameworks (AOFs) can already outpace traditional human-led incident response. My former coworker [[Gary Portnoy|Gary]] shared a [Sygnia case study](https://www.sygnia.co/blog/inside-an-ai-assisted-cloud-attack/) that captures the problem (emphasis mine):
