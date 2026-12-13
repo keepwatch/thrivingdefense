@@ -20,7 +20,7 @@ This means there are two options available for defenders: move faster or slow th
 
 Defenders have to stop the attacker and keep the business running. Imagine if the defender of a medieval castle burned all the surrounding crops as soon as they saw a plume of dust on the horizon. This is a great strategy to deny the attackers food during a protracted siege, but if the dust came from a friendly caravan, it's a great way to kill many peasants during the upcoming winter. The same trade-off applies when we isolate a service from the network or disable a service account. Defenders have blunt tools to contain attacker activity, and those tools inflict a lot of "collateral damage". As a result:
 
-> Today's defenders (using blunt containment tools) must have a high, defensible degree of certainty that they face an imminent threat before containing a **production** host or account[^1].
+> Today's defenders (using blunt containment tools) must have a [[false positives and false negatives occur on a continuum|high, defensible degree of certainty]] that they face an imminent threat before containing a **production** host or account[^1].
 
 ### Can AI help with the accelerated acquisition of certainty?
 
@@ -124,7 +124,7 @@ So here are some places where we would want to consider rate-limiting (all of th
 
 Remember that rate-limiting is a disruptive but not breaking change, depending on how it's implemented. It can respond to requests with a specific error ("rate limit exceeded", which is a breaking change) or throttle the response (instead of returning 20 elements per "page", return 2 (or take longer to return each page)). I'm most interested in slowing responses because it gives defenders time to investigate suspicious activity before the attacker sees an error. Some legitimate applications make queries at a high rate, such as a mailbox migration tool downloading email. We could throttle the requests while we investigate and lift the limit once we understand what's happening, potentially before the business user notices the slowdown.
 
-As a detection engineer, writing out these cases made me think, "There are some great detection ideas in here." The same activity rates can trigger alerts and give us a way to slow suspicious activity while we investigate. If the only containment tool we have is "shut down the entire account", SOCs may struggle to gather enough evidence and get approval in time to contain the attack.
+As a detection engineer, writing out these cases made me think, "There are some great [[Turning the TIDE with Test-Initiated Detection Engineering|detection ideas]] in here." The same activity rates can trigger alerts and give us a way to slow suspicious activity while we investigate. If the only containment tool we have is "shut down the entire account", SOCs may struggle to [[Scoping incident response with questions|gather enough evidence]] and get approval in time to contain the attack.
 
 ## Conclusion
 
