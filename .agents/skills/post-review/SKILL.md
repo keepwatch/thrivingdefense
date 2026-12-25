@@ -4,19 +4,20 @@ description: >-
   Review a Thriving Defense Markdown post before publication: detect and replace
   placeholder elements (asking the user whenever unsure), validate internal
   Obsidian/Markdown links and external URLs, check grammar and phrasing, verify
-  or draft the SEO description, suggest missing Obsidian links, and optionally
-  draft a LinkedIn promotion post. Use when the user provides a post path or
-  filename and asks for a pre-publication review, post review, placeholder
-  cleanup, link validation, SEO description check, grammar pass, missing
-  Obsidian links, or LinkedIn preview. If no file is specified, ask which post
-  to review.
+  or draft the SEO description, suggest and add missing Obsidian links,
+  optionally draft a LinkedIn promotion post, and apply high-confidence edits
+  directly to the post for review in the Antigravity diff interface. Use when
+  the user provides a post path or filename and asks for a pre-publication
+  review, post review, placeholder cleanup, link validation, SEO description
+  check, grammar pass, missing Obsidian links, or LinkedIn preview. If no file
+  is specified, ask which post to review.
 ---
 
 # Post Review (Thriving Defense)
 
 ## Overview
 
-Perform a thorough pre-publication review of a Thriving Defense Markdown post. Gather vault context, run automated placeholder and link validation, identify and replace placeholder elements (always asking the user when unsure of the value), verify that every internal and external link resolves, review grammar and phrasing, check the SEO description, suggest missing Obsidian links, optionally draft a LinkedIn promotion post, and apply confirmed changes cleanly.
+Perform a thorough pre-publication review of a Thriving Defense Markdown post. Gather vault context, run automated placeholder and link validation, identify placeholder elements (always asking the user when unsure of the value), verify that every internal and external link resolves, review grammar and phrasing, check the SEO description, identify missing Obsidian links, optionally draft a LinkedIn promotion post, and **automatically apply high-confidence edits directly to the post file** using targeted replacements so every change is available for review in the Antigravity diff interface.
 
 ## Input
 
@@ -59,8 +60,8 @@ Common placeholder patterns to catch:
 
 For **every** placeholder, decide whether you can determine the right replacement with high confidence:
 
-1. **Ready to replace (high confidence)** — the exact value can be verified from the vault, repository files, frontmatter/date metadata, or a verifiable public source (for example, resolving `<TRR repo>` from another post in `content/`, resolving `<link to ...>` to an existing vault page or verified public URL, or replacing `{{date}}` with today's date).
-   - List each as: `"placeholder" -> "proposed replacement" - source/basis`.
+1. **Ready to replace (high confidence — applied automatically)** — the exact value can be verified from the vault, repository files, frontmatter/date metadata, or a verifiable public source (for example, resolving `<TRR repo>` from another post in `content/`, resolving `<link to ...>` to an existing vault page or verified public URL, or replacing `{{date}}` with today's date).
+   - Apply in Step 8 and list each as: `"placeholder" -> "replacement" - source/basis`.
 2. **Needs author input (unsure — MUST ask!)** — you are not certain what the exact replacement should be. Examples:
    - Counts, statistics, or test totals (`XXXXXX TRRs`, `YYYY procedures`, `ZZZZ tests`) not directly verifiable in the workspace.
    - Unpublished URLs, screenshots to add, personal attributions, or ambiguous names.
@@ -117,7 +118,7 @@ Present results as:
 
 Review the post body (everything after the frontmatter) for grammar, spelling, punctuation, awkward phrasing, and clarity issues.
 
-Explicitly list every correction. Do not silently fix anything during the initial review pass. Present corrections as:
+Explicitly list every correction in the report **and** apply them in Step 8 so each change can be reviewed in the Antigravity diff interface. Do not make silent, unlisted edits. Present corrections as:
 
 ```markdown
 ### Grammar & phrasing corrections
@@ -176,16 +177,31 @@ Style rules:
 
 Present the LinkedIn post in a fenced code block for easy copying.
 
-### 8. Summary, Follow-up, and Applying Edits
+### 8. Apply Edits for Diff Review, Re-Validate, and Summarize
+
+By default, **automatically apply all high-confidence edits directly to the target post file** using targeted replacements (not a full-file overwrite) so every change appears cleanly in the Antigravity diff interface (**Files Changed** in the Antigravity App or inline diff overlays in the Antigravity IDE/extensions):
+
+- **Apply automatically**:
+  - High-confidence placeholder replacements from Step 2.
+  - Clear internal link typo, plural, or case fixes from Step 3 (only when the intended existing vault page is unambiguous).
+  - Grammar and phrasing corrections from Step 4 (preserving the author's natural voice).
+  - Drafted SEO `description` from Step 5 when missing, empty, or outside 70-110 characters.
+  - Clear, high-confidence missing Obsidian links from Step 6 whose target exists and is **not** `draft: true` (leave `draft: true` targets as suggestions only unless confirmed).
+- **Do NOT apply automatically**:
+  - Uncertain placeholders needing author input (counts, stats, unpublished URLs, unwritten prose sections, placeholder footnotes, original claims). Leave them untouched in the file.
+  - Changes to other files (for example, never flip `draft: false` on a `WARN_DRAFT` target automatically).
+  - Intentionally uncreated stub wikilinks or uncertain `BROKEN` external URLs (leave them for the author's decision).
+
+After applying edits:
+- Re-run `validate_post.py` on the updated post to verify zero regressions and confirm that newly inserted links and descriptions validate cleanly.
+- If the user asks *not* to modify the file yet (review-only mode), skip editing and present the proposed changes as text instead.
 
 End the review with a concise summary of:
-1. Any **blocking pre-publication items** (unresolved placeholders, broken links, `draft: true` link targets, leftover `type/stub` tag on a full article, or missing `description`).
-2. Direct questions for every uncertain placeholder needing the author's input.
-3. A prompt asking which proposed changes (placeholder replacements, link fixes, grammar/phrasing corrections, SEO description, Obsidian links) the user wants applied.
+1. What was **applied directly to the file** (grouped by category) and a reminder to review and accept/reject each hunk in the Antigravity diff interface before committing or publishing (noting that `npx quartz build --serve` will hot-reload the edited working copy immediately).
+2. Any remaining **blocking pre-publication items** (unresolved placeholders, broken links, `draft: true` link targets, leftover `type/stub` tag on a full article, or unverified bot-blocked URLs).
+3. Direct questions for every uncertain placeholder needing the author's input.
 
-**Once the user answers your questions and confirms edits** (or if the user explicitly asks up front to apply high-confidence placeholder replacements immediately):
-- Edit the post file to replace all confirmed/resolved placeholders and apply all approved changes.
-- Re-run `validate_post.py` on the updated post to confirm that zero unresolved placeholders remain and that every internal and external link (including newly inserted ones) resolves cleanly.
+**Once the user answers your questions for any remaining uncertain placeholders**, apply those edits with targeted replacements and re-run `validate_post.py` to confirm zero unresolved placeholders remain.
 
 ## Output Structure
 
@@ -211,7 +227,7 @@ Use these headings, omitting `LinkedIn preview` when Step 7 skips it:
 
 ## Guardrails
 
-- Do not modify the post during the initial review pass unless the user explicitly instructs you to apply edits immediately — and even then, **never** guess values for uncertain placeholders; always ask first.
+- Apply high-confidence edits automatically using targeted replacements (never full-file overwrites) so changes appear cleanly in the Antigravity diff interface — unless the user asks for review-only mode. **Never** guess values for uncertain placeholders or modify other vault files (e.g., `draft: true` targets) automatically; always ask first.
 - Do not invent claims, metrics, citations, URLs, or substantive technical content.
 - Never attempt to bypass CAPTCHAs, login walls, or anti-bot checks when validating external links; report `401`/`403`/`429`/`999` as needing manual verification.
 - Keep feedback specific to the provided post and this Thriving Defense vault.
