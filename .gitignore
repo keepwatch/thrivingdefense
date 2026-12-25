@@ -10,4 +10,4 @@ private/
 .replit
 replit.nix
 .trash/
-scripts/__pycache__/
+__pycache__/

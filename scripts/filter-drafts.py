@@ -16,13 +16,19 @@ CONTENT_DIR = "content"
 PRIVATE_FILES = [
     "AGENTS.md",
     "CLAUDE.md",
+    "GEMINI.md",
     os.path.join(CONTENT_DIR, "AGENTS.md"),
+    os.path.join(CONTENT_DIR, "GEMINI.md"),
 ]
 PRIVATE_DIRS = [
     ".codex",
     ".claude",
+    ".agents",
+    ".gemini",
     os.path.join(CONTENT_DIR, ".codex"),
     os.path.join(CONTENT_DIR, ".claude"),
+    os.path.join(CONTENT_DIR, ".agents"),
+    os.path.join(CONTENT_DIR, ".gemini"),
     os.path.join(CONTENT_DIR, "templates"),
 ]
 PRIVATE_FILE_PATTERNS = [
