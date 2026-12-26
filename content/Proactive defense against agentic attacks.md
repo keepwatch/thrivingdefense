@@ -8,7 +8,7 @@ created: 2026-12-24
 draft: true
 promoted: false
 ---
-Agentic Offensive Frameworks (AOFs) are triggering a paradigm shift for enterprise cybersecurity. Current frameworks (like ARTEX and Cairn) move far faster than human-led attacks, rapidly respond to newly "learned" context, execute multiple recon/attack paths simultaneously, and manage vast quantities of data unlike any human ever could. Attacks which used to be executed in weeks or days now happen in hours or minutes. And this is true of these frameworks while using current models; either future AI models will grant superior capabilities, humans will build better harnesses to leverage existing models, or both! In order to respond to the threat of AOFs, defensive organizations need to rapidly improve in several areas:
+Agentic Offensive Frameworks (AOFs) are triggering a paradigm shift for enterprise cybersecurity. Current frameworks (like ARTEX and Cairn) move far faster than human-led attacks, rapidly respond to newly "learned" context, execute multiple recon/attack paths simultaneously, and manage vast quantities of data unlike any human ever could. Attacks which used to be executed in weeks or days now happen in hours or minutes. And this is true of these frameworks while using current models; either future AI models will grant superior capabilities, humans will build better harnesses to leverage existing models, or both![^6] In order to respond to the threat of AOFs, defensive organizations need to rapidly improve in several areas:
 
 A. Respond faster
 B. Detect more (depth and breadth)
@@ -134,3 +134,6 @@ This last quote is an interesting point because detecting is still a problem. Ou
 [^4]: Meaning code that could be carefully designed and audited to provide the same result every time it was run
 
 [^5]: Alluding to Havlar Flake's statement that "All offensive problems are technical problems, and all defensive problems are political problems” from [this BlackHat talk](https://youtu.be/PLJJY5UFtqY?t=53). It's an oversimplification, but it's safe to say attackers get the most benefit from technical improvements.
+
+[^6]: See [ARTEX Inside the Enterprise | Less Than the Hype, a Preview of What's Coming](https://www.sentinelone.com/blog/artex-inside-the-enterprise-less-than-the-hype-a-preview-of-whats-coming) — SentinelOne and Incalmo's testing found that "the capability that matters sits in the AI models, and every new model release raises it for every attacker at once, whatever tool they use."
+
