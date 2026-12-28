@@ -10,10 +10,10 @@ aliases:
   - Opportunistic detection
   - Comprehensive detection
 created: 2026-12-26
-draft: true
+draft: false
 promoted: false
 ---
-A concise reference defining **opportunistic** and **comprehensive** detection, complementing the more personal discussion in [[some techniques should only be detected opportunistically]].
+A concise reference defining **opportunistic** and **comprehensive** detection, complementing the prose in [[some techniques should only be detected opportunistically]].
 
 ## Definitions
 
@@ -27,7 +27,7 @@ Because comprehensive detections form the core of a defensive strategy, they sho
 ### Opportunistic detection
 Best-effort coverage that captures **known suspicious [[Defining procedure#Procedure vs Instance|instances]]** or partial signals without claiming completeness. Opportunistic detection is appropriate for [[Techniques that should always be yielded|yielded techniques]] — techniques that are too broad, too noisy, or where intent cannot be reliably determined without asking the user.
 
-Opportunistic detections still catch real malice and belong in a detection library, but they should not be treated as the foundation of defensive coverage and can be tuned more aggressively to protect analyst time.
+Opportunistic detections still catch real malice and belong in a detection library, but they should not be treated as the foundation of defensive coverage and can be generated and tuned more aggressively to protect analyst time.
 
 ## Examples
 
