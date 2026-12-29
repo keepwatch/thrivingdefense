@@ -57,6 +57,8 @@ Dangerous capabilities:
 - Executing software and deploying configurations
 - Using containment features for impact, like locking out systems or user accounts
 
+*(Note: SOAR playbooks and cross-tool orchestration fall under Digital Process Management below.)*
+
 Example software:
 - EDR (Crowdstrike, Carbon Black, Palo Alto XDR, etc)
 ### Privileged Access Management Systems
@@ -69,41 +71,95 @@ Example software:
 - CyberArk
 - Teleport
 
-### Digital Process Management
+### Digital Process Management (DPM)
+
+Broadly covers workflow, low-code/no-code application builders, SOAR playbooks, and AI agent orchestration platforms — systems where non-developers or automated workflows can build and run actions across integrated tools using privileged credentials.
 
 Dangerous capabilities:
-- Automation (execution) across any integrated products
+- Automation (execution) across any integrated products (including SOAR playbooks and AI agent workflows)
 - Granting access to powerful or sensitive credentials
 - Lateral movement / bridging segregated networks
 
 Example software:
-- ServiceNow
+- ServiceNow (App Engine, Flow Designer, Automation Engine / Integration Hub, SecOps SOAR playbooks, AI Agent Studio)
 
-## Knowledge, Chat, Logging, and Ticketing Systems
+## Honorable Mentions (Adjacent High-Value Targets)
+
+These categories are **not strictly TSI** under Mandiant's control-plane definition (or sit on the edge), but attackers routinely target them alongside TSI because of the data they hold, the workflows they gate, or the trust they carry.
+
+### Knowledge / Information Repositories
 
 Dangerous capabilities:
-- Provides centralized access to large amounts of data, including potentially sensitive types including:
+- Centralized access to sensitive data, including:
 	- Red team reports
-	- Incident tickets (and post-mortem reports)
-	- Credentials shared for troubleshooting in a chat or ticket
-	- Credentials found on logged command lines
-	- Passwords typed into the username field
+	- Architecture and operational documentation
+	- Credentials shared in documentation
 
 Example software:
-- Knowledge
-	- Atlassian Confluence
-	- MediaWiki
-	- Github Pages
-	- ServiceNow (depending on configuration)
-	- Many products have these features integrated (even if they lack the full capabilities)
-- Chat
-	- Slack
-- Logging
-	- Splunk
-	- Palo Alto XSIEM
-	- Falcon NG-SIEM
-	- Falcon LogScale
-- Ticketing
-	- Jira
-	- ServiceNow (depending on configuration)
+- Atlassian Confluence
+- MediaWiki
+- Github Pages
+- ServiceNow (Knowledge Management, depending on configuration)
+- Many products have these features integrated (even if they lack the full capabilities)
+
+### Ticketing Systems
+
+Dangerous capabilities:
+- Data theft: incident tickets, post-mortem reports, open vulnerabilities, and credentials shared during troubleshooting
+- Defense evasion / impact: suppressing, downgrading, reassigning, or closing active alerts and security/incident tickets
+- Internal social engineering via trusted ticket threads and approval-gate abuse (e.g., change or access requests)
+
+Example software:
+- Jira
+- ServiceNow (ITSM, Security Incident Response, HRSD, CSM, depending on configuration)
+
+### Chat Platforms
+
+Dangerous capabilities:
+- Data theft: credentials and sensitive discussions shared in chat
+- Internal phishing using trusted colleague or bot identities (bypassing email gateways)
+- Real-time operational awareness (e.g., monitoring `#incident-response` channels during containment)
+- ChatOps / connected-bot abuse (where enabled, this blurs into DPM)
+
+Example software:
+- Slack
+
+### Logging / SIEM Platforms
+
+Dangerous capabilities:
+- Data theft: credentials captured on logged command lines, passwords typed into username fields, and environment-wide telemetry
+- Defense impairment: modifying or disabling ingestion, detection rules, or alerting
+
+Example software:
+- Splunk
+- Palo Alto XSIEM
+- Falcon NG-SIEM
+- Falcon LogScale
+
+### CMDBs
+
+Passive as designed — not strictly TSI on their own — though their connectors and discovery collectors often hold credentials to pull data from integrated systems across the environment.
+
+Dangerous capabilities:
+- Authoritative discovery of hosts, cloud assets, ownership, and service dependencies for targeting and lateral-movement planning
+- Potential pivot/credential exposure via integration connectors (e.g., Service Graph Connectors, MID servers)
+
+Example software:
+- ServiceNow CMDB
+
+### GRC / Audit Systems
+
+Dangerous capabilities:
+- Access to accepted risks, audit findings, third-party/vendor weak spots, and business continuity plans (high-value targeting or extortion intelligence)
+
+Example software:
+- ServiceNow GRC / IRM
+
+### Procurement / Finance Operations Systems
+
+Dangerous capabilities:
+- Business-logic fraud: vendor spoofing, bank-detail or invoice manipulation, and unauthorized purchasing
+
+Example software:
+- ServiceNow Source-to-Pay
 

@@ -43,7 +43,14 @@ Ever before AOFs showed up, I believed that [[Trusted Service Infrastructure (TS
 ## The solution
 
 Attackers are better positioned to take advantage of technology changes[^5], so the path to success will not come from competing with the attackers on speed alone. Instead, we must use GenAI to strive to understand the common components that comprise our organizations, share those findings to gain the benefits of parallelization, and determine how their are configured in each of our environments.
+
+Modern enterprises are incredibly complex spaces, compromised of hundreds or thousands of distinct technologies assembled into org-unique configurations. That poses significant issues for defenders and attackers, though AOF-empowered attackers are able to cut through those complexities much faster than before. The complexity comes from two sources:
+
+- Technology products (components) that offer more native features than ever before
+- Unique combinations of component products in each org's environment
 ### Understand component architecture
+
+While some software products (like the Windows operating system (OS) or Active Directory) have been more carefully studied by offensive and defensive researchers, the knowledge has been hard-won, acquired through careful testing and reverse engineering. Products like Bloodhound seek to document and operationalize this knowledge, but it has been expensive to acquire this context. Yet most software products remain unstudied beyond vendor-provided product documentation. We need to spend much more time 
 
 XXX Placeholder for developing TRRs, especially for products that aren't covered by current software products XXX
 
@@ -89,7 +96,7 @@ While MITRE ATT&CK techniques do a good job of classifying attacker behavior, no
 My basic thesis is that AOFs are going to take our best-effort historical defensive strategy and shred it because AOFs can move far faster than human attackers. While human attackers were barely able to scratch the surface of complex enterprise environments, agentic attackers can very quickly acquire the context necessary to understand and map and act upon our internal networks, applications, and their relative configuration. Even worse, defenders cannot simply deploy faster AI in order to keep up, because unless we can be completely confident that our AI returns the correct decision, we risk autonomous remediation actions incorrectly crippling key parts of our business.
 
 That means that instead of simply going faster with AI, we must use AI to be more thorough, to better understand our environments and the defensive strategies that can be deployed. In other words, we must use AI to gain more depth and to acquire provable coverage for key chokepoint techniques. 
-
+ 
 This leads to another question about what a chokepoint technique actually is. It seems related to the idea of an attack path. Attackers must follow a particular path in order to achieve an objective. And so once you can see what paths attackers could take overall, perhaps the paths they could take to gain control over an Active Directory environment, and then you compare those paths to what is available in your environment, you could understand the choke points for someone to take over Active Directory. These are the ways that we must, the configurations we must leave in place in order for normal business operations to occur, and we will secure them in this way by monitoring them, by adding these preventative capabilities, and so forth. I think we err when we look at a technique individually without that kind of path-based context. I don't think we can identify it as a choke point technique unless we consider the attack path. Otherwise, you end up with this crazy metric of attack coverage, attack technique coverage, when some of those techniques may not even be relevant in your environment, depending on the configuration.
 
 My previous efforts tried to define opportunistic and comprehensive techniques universally. That may have been an error, because while it does seem possible to intuit that PowerShell on Windows could never be comprehensively detected, perhaps future agentic capabilities would permit that. Just because the number of procedures that are likely to exist in PowerShell are in the hundreds, perhaps that is still a detectable consideration. It's beyond my comprehension, but may not be beyond an agent's context window. 
