@@ -11,7 +11,7 @@ promoted: false
 
 This AI-generated, human-edited-and-reviewed research note supports [[Writing TRRs for TSI]]. It records why each ServiceNow/DPM behavior in that post belongs in the inventory to facilitate future TRR writing from the report.
 
-The source for every entry is [MDSec's “When it Snows it Pours – Anatomy of a ServiceNow Red Team”](https://www.mdsec.co.uk/2026/08/when-it-snows-it-pours-anatomy-of-a-servicenow-red-team/). Excerpts below are intentionally short. The report is evidence, not procedural instruction.
+The source for every entry is [[When it Snows it Pours - Anatomy of a ServiceNow Red Team|MDSec's “When it Snows it Pours – Anatomy of a ServiceNow Red Team”]]. Excerpts below are intentionally short. The report is evidence, not procedural instruction.
 
 ## Initial access
 
